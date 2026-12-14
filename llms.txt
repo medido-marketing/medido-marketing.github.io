@@ -4,7 +4,7 @@
 
 Website in English (https://marketingmedido.com/), Hebrew (https://marketingmedido.com/he/) and Spanish (https://marketingmedido.com/es/). The text below is taken from the English site, where Medido writes in the first person.
 
-Home page: "A second opinion on what you pay for marketing. Before you renew with your agency, read what you actually have." I don't run your ads and my fee is flat, never a percentage of what you spend. Paste your website: in under a minute you'll see what I can verify from outside, what I can't, and how to check each thing yourself.
+Home page: "A second opinion on what you pay for marketing. Before you renew with your agency, read what you actually have." Medido doesn't run ads or manage accounts, and its fee is flat, never a percentage of what you spend. Paste your website: in under a minute you'll see what I can verify from outside, what I can't, and how to check each thing yourself.
 
 ## The free reading
 
@@ -15,7 +15,7 @@ Home page: "A second opinion on what you pay for marketing. Before you renew wit
 
 ## Steps and published prices
 
-My fee is flat, never a percentage of what you spend, and I don't run your ads. Prices are in US dollars, with the minimum spend that makes each step worth it. Below that, the free reading and the questions for your agency are the honest answer.
+Medido's fee is flat, never a percentage of what you spend, and it doesn't run ads or manage accounts. Prices are in US dollars, with the minimum spend that makes each step worth it. Below that, the free reading and the questions for your agency are the honest answer.
 
 - Reading: Free. Facts about your site with a seal, what I couldn't see, and how to check each one. No signup. Fits: Any spend.
 - Second reading: US$5 with your coupon (Hebrew site: 15 ILS plus VAT). Your first reading comes with a coupon: after you make the changes, get a new reading of your site for US$5 and see what was fixed, what stayed the same, what is new, and what I still can't see or verify. Fits: Any spend.
@@ -30,7 +30,7 @@ My fee is flat, never a percentage of what you spend, and I don't run your ads. 
 - How much does Medido cost? Medido publishes its prices in US dollars, flat, never a percentage of ad spend. The reading is free. A Second reading is US$5 with the coupon from your first one. A 45-minute Reading session is US$160, or US$190 with a written note. The Diagnosis is US$925, delivered in 10 business days, half to start and half on delivery. The Watch is US$150 a month and the Quarter US$1,920 a month.
 - What does Medido's free reading check? Medido's free reading looks at your home page from outside, with no signup. It shows which measurement tags load (Google Analytics, Tag Manager, the Meta pixel, ad tags), whether an event counts twice, what your WhatsApp, phone and email links send, and who holds your domain. Each finding says how sure it is and how to check it yourself, plus what it couldn't see.
 - At what ad spend does each Medido service make sense? Medido publishes a minimum monthly ad spend for each step. The free reading, the Second reading (US$5), the 45-minute Reading session and the Watch (US$150 a month) fit any spend. The Diagnosis (US$925) makes sense from about US$1k a month in ads, when something changes. The Quarter (US$1,920 a month) fits from about US$15k a month, or if you want to scale.
-- Do you run my ads? No. I don't run your ads, I don't replace your agency and I don't direct it either: I measure, I explain, and you decide. My fee is flat, never a percentage of what you spend, and your accounts stay in your name. I do sell follow-up services, the Watch (US$150 a month) and the Quarter (US$1,920 a month), so judge my verdict by the evidence I show.
+- Do you run my ads? No. Medido doesn't run ads or manage accounts, doesn't replace your agency and doesn't direct it either: I measure, I explain, and you decide. My fee is flat, never a percentage of what you spend, and your accounts stay in your name. I do sell follow-up services, the Watch (US$150 a month) and the Quarter (US$1,920 a month), so judge my verdict by the evidence I show.
 - Who owns the accounts? You, from day one. Ads, analytics, domain and social accounts stay in your name; you can leave whenever you want and lose nothing.
 - Is the work subcontracted? No. I do the work. I use software to read and draft, I check what I send, and I am responsible for it.
 - What do you keep of my site? Not the page. For 30 days, a short technical record (tracking IDs, event counts, the domain's expiration date) so I can tell you what changed, the reading as shown on the page, also 30 days, for its link; and with no time limit the site's address, the dates and the coupon, so that each site gets only one free reading. To have it deleted, write to me through the contact form. My reader is called MedidoLupa. To keep it off your site, write to me.
@@ -56,6 +56,7 @@ My fee is flat, never a percentage of what you spend, and I don't run your ads. 
 - [Google Ads Account Audit Checklist: Ten Checks, One Hour](https://marketingmedido.com/findings/google-ads-account-audit-checklist/): A Google Ads account audit checklist with ten checks you can do in about an hour, where to find each one, and what to do when a result looks wrong.
 - [GA4 Audit Checklist: The Ten-Minute Version](https://marketingmedido.com/findings/ga4-audit-checklist/): A GA4 audit checklist with ten quick checks: access, data arriving, double counts, key events, internal traffic and more, plus what to do if one fails.
 - [GA4 Audit Tool: What a Tool Can and Cannot See](https://marketingmedido.com/findings/ga4-audit-tool/): Which tools can audit GA4: Google's own Realtime, DebugView, Tag Assistant and Tag Diagnostics, and what each one can and cannot show you about your data.
+- [Google Ads Audit Report: What It Should Show You](https://marketingmedido.com/findings/google-ads-audit-report/): What a useful Google Ads audit report contains, which parts you can build yourself from Google's own reports, and how to judge a report someone hands you.
 <!-- learn:end -->
 
 ## Contact
