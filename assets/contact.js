@@ -171,7 +171,7 @@
         // para la medición (1/11): solo el motivo y el tramo, nunca el correo ni el mensaje
         var det = { page_lang: cfg.lang, form_mode: formMode }, tier = "";
         try { tier = sessionStorage.getItem("medido_tier") || ""; } catch (x) {}
-        if (tier) { det.spend_tier = tier; if (calcCur) det.currency = calcCur; }   // t1…t4 y la moneda, de la calculadora de la portada
+        if (tier) { det.spend_tier = tier; if (calcCur) det.spend_currency = calcCur; }   // t1…t4 y la moneda, de la calculadora de la portada
         if (spendKey) det.spend_chip = spendKey;      // low / mid / high, de los botones de este formulario
         if (mktKey) det.mkt_tier = mktKey;            // m1…m5, gasto total en marketing (solo el formulario del Diagnóstico en inglés)
         if (howKey) det.how_found = howKey;

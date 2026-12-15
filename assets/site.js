@@ -77,7 +77,7 @@
     if (cfg.book && cfg.calc.cta) {                               // a todas las etapas: la invitación a los 45 minutos
       var row = d.createElement("p"); row.className = "cta-row";
       var a = d.createElement("a"); a.className = "m-btn m-btn--filled"; a.href = cfg.book; a.textContent = cfg.calc.cta;
-      a.addEventListener("click", function () { try { d.dispatchEvent(new CustomEvent("medido:meeting_requested", { detail: { page_lang: cfg.lang, option: "talk", via: "calc", spend_tier: "t" + n, currency: c } })); } catch (e) {} });
+      a.addEventListener("click", function () { try { d.dispatchEvent(new CustomEvent("medido:meeting_requested", { detail: { page_lang: cfg.lang, option: "talk", via: "calc", spend_tier: "t" + n, spend_currency: c } })); } catch (e) {} });
       row.appendChild(a); out.appendChild(row);
     }
     // evento (solo llega a Analytics, Meta y Clarity si aceptaron las cookies): qué gasto escribió y en qué tramo cayó,
@@ -87,7 +87,7 @@
       if (v + c === calcSent) return; calcSent = v + c;
       var lo = n > 1 ? f.cuts[n - 2] : 0, hi = n <= f.cuts.length ? f.cuts[n - 1] : null;
       // spend_usd: equivalencia aproximada con el tipo de cambio fijo del sitio, para comparar monedas; no decide nada
-      try { d.dispatchEvent(new CustomEvent("medido:spend_calculated", { detail: { page_lang: cfg.lang, spend: v, currency: c, spend_usd: Math.round(v / f.usd), spend_tier: "t" + n, spend_range: lo + "-" + (hi === null ? "+" : hi) } })); } catch (e) {}
+      try { d.dispatchEvent(new CustomEvent("medido:spend_calculated", { detail: { page_lang: cfg.lang, spend: v, spend_currency: c, spend_usd: Math.round(v / f.usd), spend_tier: "t" + n, spend_range: lo + "-" + (hi === null ? "+" : hi) } })); } catch (e) {}
     }, 1500);
   }
   if (sp && out && cfg && cfg.fee && cfg.fee.curs) {

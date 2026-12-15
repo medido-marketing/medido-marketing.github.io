@@ -62,11 +62,11 @@
     // Evento clave: envío del formulario de contacto (lo dispara contact.js).
     document.addEventListener("medido:lead", function (e) { gtag("event", "generate_lead", Object.assign({ page_lang: lang }, (e && e.detail) || {})); });   // con form_mode y el tramo (contact.js), nunca el correo ni el mensaje
     // El tramo de gasto que calculó la persona queda en esta pestaña y viaja con el pedido de reunión.
-    document.addEventListener("medido:spend_calculated", function (e) { try { if (e.detail && e.detail.spend_tier) { sessionStorage.setItem("medido_tier", e.detail.spend_tier); sessionStorage.setItem("medido_cur", e.detail.currency || ""); } } catch (x) {} });   // 14/12: también la moneda elegida
+    document.addEventListener("medido:spend_calculated", function (e) { try { if (e.detail && e.detail.spend_tier) { sessionStorage.setItem("medido_tier", e.detail.spend_tier); sessionStorage.setItem("medido_cur", e.detail.spend_currency || ""); } } catch (x) {} });   // 14/12: también la moneda elegida
     EV.forEach(function (name) {
       document.addEventListener("medido:" + name, function (e) {
         var p = Object.assign({ page_lang: lang }, (e && e.detail) || {});
-        if (name === "meeting_requested" && tier()) { p.spend_tier = tier(); if (!p.currency) { try { p.currency = sessionStorage.getItem("medido_cur") || undefined; } catch (x) {} } }
+        if (name === "meeting_requested" && tier()) { p.spend_tier = tier(); if (!p.spend_currency) { try { p.spend_currency = sessionStorage.getItem("medido_cur") || undefined; } catch (x) {} } }
         gtag("event", name, p);
       });
     });
