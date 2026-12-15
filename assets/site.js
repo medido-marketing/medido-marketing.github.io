@@ -41,7 +41,10 @@
 
   // calculadora de ajuste al gasto
   var sp = $("#spend"), out = $("#calc-out");
-  function fmt(n) { return n.toLocaleString({ he: "he-IL", es: "es" }[cfg.lang] || "en-US"); }
+  function fmt(n) {
+    var loc = { he: "he-IL", es: "es" }[cfg.lang] || "en-US";
+    try { return n.toLocaleString(loc, { useGrouping: "always" }); } catch (e) { return n.toLocaleString(loc); }   // «es» no separa los miles de cuatro cifras por defecto: 5.000, no 5000
+  }
   // un texto del tramo: reemplaza las cifras y pasa **así** a negrita, sin usar innerHTML
   function rich(el, s) {
     s.split("**").forEach(function (part, i) {
@@ -51,29 +54,46 @@
     return el;
   }
   function para(s) { var p = d.createElement("p"); p.className = "t-body"; return rich(p, s); }
-  var calcTimer, calcSent = 0;
-  if (sp && out && cfg) sp.addEventListener("input", function () {
+  var calcTimer, calcSent = "", curSel = $("#spend-cur");
+  // 14/12: la persona elige la moneda. Si el navegador dice el país (es-AR, es-MX…), se propone esa; si no, dólares.
+  if (curSel && cfg && cfg.fee && cfg.fee.curs) {
+    var byRegion = { AR: "ARS", MX: "MXN", CO: "COP", CL: "CLP", PE: "PEN", UY: "UYU" }, reg = ((navigator.language || "").split("-")[1] || "").toUpperCase();
+    if (byRegion[reg] && cfg.fee.curs[byRegion[reg]]) curSel.value = byRegion[reg];
+  }
+  function money(n, c) { return c === "USD" ? "US$" + fmt(n) : fmt(n) + " " + c; }
+  function calc() {
     var v = parseInt((sp.value || "").replace(/[^0-9]/g, ""), 10);
     out.textContent = "";
     if (!v) { out.appendChild(para(cfg.calc.none)); return; }
-    var f = cfg.fee, n = 1;
-    while (n <= f.cuts.length && v >= f.cuts[n - 1]) n++;        // cinco tramos: t1 … t5
-    var t = cfg.calc["t" + n], nums = { s: fmt(v), p: Math.round(f.diag / v * 100), q: Math.round(f.quarter / v * 100), g: Math.round(f.watch / v * 100) };
-    var fill = function (s) { return s.replace(/\{([spqg])\}/g, function (m, k) { return nums[k]; }); };
+    var c = (curSel && curSel.value) || cfg.fee.cur, f = cfg.fee.curs[c], n = 1;
+    while (n <= f.cuts.length && v >= f.cuts[n - 1]) n++;        // cinco etapas: t1 … t5; la etapa solo elige el texto, no filtra a nadie
+    var t = cfg.calc["t" + n], nums = { s: money(v, c), d: money(Math.round(v / 10), c) };   // {d}: el 10 % del gasto, como ejemplo
+    var fill = function (s) { return s.replace(/\{([sd])\}/g, function (m, k) { return nums[k]; }); };
     out.appendChild(para(fill(t.lead)));
     var ul = d.createElement("ul"); ul.className = "calc-list";
     t.items.forEach(function (it) { var li = d.createElement("li"); ul.appendChild(rich(li, fill(it))); });
     out.appendChild(ul);
     if (t.tail) out.appendChild(para(fill(t.tail)));
+    if (cfg.book && cfg.calc.cta) {                               // a todas las etapas: la invitación a los 45 minutos
+      var row = d.createElement("p"); row.className = "cta-row";
+      var a = d.createElement("a"); a.className = "m-btn m-btn--filled"; a.href = cfg.book; a.textContent = cfg.calc.cta;
+      a.addEventListener("click", function () { try { d.dispatchEvent(new CustomEvent("medido:meeting_requested", { detail: { page_lang: cfg.lang, option: "talk", via: "calc", spend_tier: "t" + n, currency: c } })); } catch (e) {} });
+      row.appendChild(a); out.appendChild(row);
+    }
     // evento (solo llega a Analytics, Meta y Clarity si aceptaron las cookies): qué gasto escribió y en qué tramo cayó,
     // cuando deja de escribir 1,5 s y solo si el número cambió
     clearTimeout(calcTimer);
     calcTimer = setTimeout(function () {
-      if (v === calcSent) return; calcSent = v;
+      if (v + c === calcSent) return; calcSent = v + c;
       var lo = n > 1 ? f.cuts[n - 2] : 0, hi = n <= f.cuts.length ? f.cuts[n - 1] : null;
-      try { d.dispatchEvent(new CustomEvent("medido:spend_calculated", { detail: { page_lang: cfg.lang, spend: v, currency: f.cur, spend_tier: "t" + n, spend_range: lo + "-" + (hi === null ? "+" : hi) } })); } catch (e) {}
+      // spend_usd: equivalencia aproximada con el tipo de cambio fijo del sitio, para comparar monedas; no decide nada
+      try { d.dispatchEvent(new CustomEvent("medido:spend_calculated", { detail: { page_lang: cfg.lang, spend: v, currency: c, spend_usd: Math.round(v / f.usd), spend_tier: "t" + n, spend_range: lo + "-" + (hi === null ? "+" : hi) } })); } catch (e) {}
     }, 1500);
-  });
+  }
+  if (sp && out && cfg && cfg.fee && cfg.fee.curs) {
+    sp.addEventListener("input", calc);
+    if (curSel) curSel.addEventListener("change", calc);
+  }
 
   // ventanas (dialog nativo): el enlace abre la ventana; sin JS sigue llevando a la página. Cierra con la X, el botón, Escape o un toque afuera.
   all("[data-dialog]").forEach(function (a) {

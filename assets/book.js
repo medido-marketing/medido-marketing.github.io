@@ -11,6 +11,6 @@
   window.Cal("inline", { elementOrSelector: "#cal-embed", calLink: link, layout: "month_view" });
   window.Cal("ui", { theme: "light", layout: "month_view", styles: { branding: { brandColor: "#0E0F12" } } });
   window.Cal("on", { action: "bookingSuccessfulV2", callback: function () {
-    document.dispatchEvent(new CustomEvent("medido:meeting_booked", { detail: Object.assign({ page_lang: "en", option: "talk" }, utm) }));
+    document.dispatchEvent(new CustomEvent("medido:meeting_booked", { detail: Object.assign({ page_lang: document.documentElement.lang || "en", option: "talk" }, utm) }));
   } });
 })();

@@ -154,6 +154,12 @@
     else if (!ack.checked) { show(errAck, C.need_ack); bad = ack; }
     if (bad) { bad.focus(); return; }
     spendIn.value = spendKey ? (cfg.spend_labels[spendKey] || spendKey) : "";
+    // 14/12: si la persona usó la calculadora en esta pestaña (y aceptó la medición), el formulario lleva la etapa y la moneda; y las UTM de la campaña, en todos los motivos
+    var calcTier = "", calcCur = "";
+    try { calcTier = sessionStorage.getItem("medido_tier") || ""; calcCur = sessionStorage.getItem("medido_cur") || ""; } catch (x) {}
+    if ($("c-stage")) $("c-stage").value = calcTier;
+    if ($("c-cur")) $("c-cur").value = calcTier ? calcCur : "";
+    ["utm_source", "utm_campaign", "utm_content"].forEach(function (k) { var n = $("c-" + k); if (n && !n.value) n.value = q(k, 100).replace(/[^\w .:+~%-]/g, ""); });
     // «¿Cómo conociste Medido?»: al mail va el texto elegido; a la medición, solo la clave fija
     var how = $("c-how"), howKey = how ? how.value : "", howTxt = $("c-howtxt");
     if (howTxt) howTxt.value = howKey ? how.options[how.selectedIndex].textContent : "";
@@ -165,7 +171,7 @@
         // para la medición (1/11): solo el motivo y el tramo, nunca el correo ni el mensaje
         var det = { page_lang: cfg.lang, form_mode: formMode }, tier = "";
         try { tier = sessionStorage.getItem("medido_tier") || ""; } catch (x) {}
-        if (tier) det.spend_tier = tier;              // t1…t5, de la calculadora de la portada
+        if (tier) { det.spend_tier = tier; if (calcCur) det.currency = calcCur; }   // t1…t4 y la moneda, de la calculadora de la portada
         if (spendKey) det.spend_chip = spendKey;      // low / mid / high, de los botones de este formulario
         if (mktKey) det.mkt_tier = mktKey;            // m1…m5, gasto total en marketing (solo el formulario del Diagnóstico en inglés)
         if (howKey) det.how_found = howKey;
