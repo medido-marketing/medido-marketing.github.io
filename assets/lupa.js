@@ -20,7 +20,7 @@
   // Si Google devuelve al visitante a esta portada (?google=ok|error), lo llevamos a la página de conexión de su idioma, con la misma consulta.
   if (/[?&]google=/.test(location.search)) {
     var gl = null; try { gl = sessionStorage.getItem("medido_glang"); } catch (e) {}
-    var gp = { en: "/connect/", he: "/he/connect/", es: "/es/connect/" };
+    var gp = { en: "/connect/", he: "/connect/", es: "/es/connect/" };   // 15/12: sin hebreo, he cae al inglés
     location.replace((gp[gl] || gp[cfg.lang] || gp.en) + location.search); return;
   }
   var form = d.getElementById("reader"); if (!form) return;
@@ -44,7 +44,9 @@
     return cfg.contact + "?m=" + (mode || "help") + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyTxt) + (site ? "&site=" + encodeURIComponent(site) : "");
   }
   var HELP = cfg.contact ? cfg.contact + "?m=help" : "";
-  function mailBody(url, extra) { return cfg.body.replace("{url}", url).replace("{spend}", J.spend_labels[spend]) + (extra ? "\n\n" + extra : ""); }
+  // 15/12: la calculadora ya no filtra por gasto. Si nadie eligió un rango, la línea del pedido con {spend} se saca; así no sale «gasto: no indicado» ni rangos en US$.
+  function withSpend(txt) { var lab = (spend !== "none" && J.spend_labels && J.spend_labels[spend]) || ""; return lab ? txt.replace("{spend}", lab) : txt.split("\n").filter(function (l) { return l.indexOf("{spend}") < 0; }).join("\n"); }
+  function mailBody(url, extra) { return withSpend(cfg.body.replace("{url}", url)) + (extra ? "\n\n" + extra : ""); }
   function note(txt, err) {
     var n = $("#formnote"); n.textContent = txt; n.classList.toggle("err", !!err);
     var inp = $("#site"); if (inp) { if (err) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid"); }
@@ -146,10 +148,10 @@
     box.appendChild(el("p", "t-title", t.ago));
     if (r.coupon && r.coupon.open) box.appendChild(el("p", "t-body", t.next));
     var bk = cfg.booking || {}, url = r.url || lastUrl;
-    if (bk.talk && bk.note) {
+    if (bk.talk) {
       box.appendChild(el("p", "t-label", t.hard));
       var row = el("div", "cta-row");
-      [["talk", J.meet_btn_talk, "m-btn m-btn--filled"], ["note", J.meet_btn_note, "m-btn m-btn--outlined"]].forEach(function (o) {
+      [["talk", J.meet_btn_talk, "m-btn m-btn--filled"], ["note", J.meet_btn_note, "m-btn m-btn--outlined"]].filter(function (o) { return bk[o[0]]; }).forEach(function (o) {   // 15/12: solo la reunión de 45 min gratis; la de nota escrita aparece únicamente si existe
         var a = el("a", o[2], o[1]); a.href = bk[o[0]] + "?site=" + encodeURIComponent(url); a.target = "_blank"; a.rel = "noopener";
         a.addEventListener("click", function () { emit("meeting_requested", { option: o[0], via: "repeat" }); }); row.appendChild(a);
       });
@@ -331,7 +333,7 @@
   // el botón de PDF solo se muestra si J.rp_pdf existe (Web lo enciende junto con los estilos de impresión).
   var RP = {
     rp_pdf: "Download PDF", rp_pdf_all: "Download the full reading (PDF)", rp_pdf_note: "The rest of the reading (what can't be seen from outside, what changed, what comes next) is in the PDF.",
-    rp_size: "The real size", rp_sum: "{n} checks: {ok} in order, {act} to act on, {know} to know.", rp_price_note: "US$925 · the reading above stays free",
+    rp_size: "The real size", rp_sum: "{n} checks: {ok} in order, {act} to act on, {know} to know.", rp_price_note: "The reading above stays free",
     rp_ok_k: "In order · {n}", rp_ok_h: "What is in order", rp_fix_k: "To fix first", rp_warn_k: "Worth a look", rp_know_k: "To know · {n}", rp_know_h: "What I saw, without a verdict",
     rp_check_n: "Check it yourself · {n} steps", rp_diag_k: "The Diagnosis", rp_cant_k: "Not visible from outside", rp_after_k: "Afterwards",
     rp_inv_h: "Want to go through this report together?", rp_inv_p: "I can read it with you, or send you the detailed steps to fix what I found. The steps are requested, not bought.", rp_inv_read: "Read the report with me", rp_inv_steps: "Request the detailed steps",
@@ -391,7 +393,7 @@
     });
     return b;
   }
-  function diagHref(r) { var A = cfg.ask; return A ? mailto(A.ask_subject, A.ask_body.replace("{url}", r.url || lastUrl).replace("{langname}", A.lang_name).replace("{spend}", J.spend_labels[spend]), "diag", r.url || lastUrl) : ""; }
+  function diagHref(r) { var A = cfg.ask; return A ? mailto(A.ask_subject, withSpend(A.ask_body.replace("{url}", r.url || lastUrl).replace("{langname}", A.lang_name)), "diag", r.url || lastUrl) : ""; }
 
   // La banda negra: el tamaño real de la lectura (cuántas cosas se miraron y cómo salieron) y el pedido del Diagnóstico
   function summary(r, all) {
@@ -636,9 +638,9 @@
     // Reunión de 45 minutos. Con Cal.com configurado (cfg.booking por idioma), la nota comparativa que elige, paga y agenda;
     // si no, el botón al formulario de contacto con el pedido armado.
     var bk = cfg.booking || {}, host = hostOf(r.url || lastUrl);
-    if (bk.talk && bk.note) {
+    if (bk.talk) {
       var ul = el("ul", "rp-list rp-list--sess");
-      [["talk", J.sess_talk_n, J.sess_talk_d, J.sess_talk_p], ["note", J.sess_note_n, J.sess_note_d, J.sess_note_p]].forEach(function (o) {
+      [["talk", J.sess_talk_n, J.sess_talk_d, J.sess_talk_p], ["note", J.sess_note_n, J.sess_note_d, J.sess_note_p]].filter(function (o) { return bk[o[0]]; }).forEach(function (o) {   // 15/12: una sola opción si no hay nota escrita
         var li = el("li", "rp-row"), tx = el("div"); tx.appendChild(el("b", null, o[1])); tx.appendChild(el("span", "rp-sup", o[2])); li.appendChild(tx);
         li.appendChild(el("b", "rp-pr", o[3]));
         var a = el("a", "m-btn m-btn--outlined", J.sess_book); a.href = bk[o[0]] + "?site=" + encodeURIComponent(r.url || lastUrl); a.target = "_blank"; a.rel = "noopener";
