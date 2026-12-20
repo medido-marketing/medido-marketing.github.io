@@ -55,6 +55,7 @@ Medido's fee is flat, never a percentage of what you spend, and Medido doesn't r
 - [GA4 Audit Tool: What a Tool Can and Cannot See](https://marketingmedido.com/findings/ga4-audit-tool/): Which tools can audit GA4: Google's own Realtime, DebugView, Tag Assistant and Tag Diagnostics, and what each one can and cannot show you about your data.
 - [Google Ads Audit Report: What It Should Show You](https://marketingmedido.com/findings/google-ads-audit-report/): What a useful Google Ads audit report contains, which parts you can build yourself from Google's own reports, and how to judge a report someone hands you.
 - [How to Test Google Ads Conversion Tracking Yourself](https://marketingmedido.com/findings/google-ads-conversion-tracking-test/): A step-by-step way to test Google Ads conversion tracking with one real form submission, Tag Assistant and the status column, and what to do if it fails.
+- [Meta Pixel Not Working: Five Causes to Check](https://marketingmedido.com/findings/meta-pixel-not-working/): Five causes to check when your Meta Pixel seems silent: missing code, blockers, consent, a wrong ID and double counting, with a way to test each one.
 <!-- learn:end -->
 
 ## Contact
