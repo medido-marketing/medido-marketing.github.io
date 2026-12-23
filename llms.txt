@@ -56,6 +56,7 @@ Medido's fee is flat, never a percentage of what you spend, and Medido doesn't r
 - [Google Ads Audit Report: What It Should Show You](https://marketingmedido.com/findings/google-ads-audit-report/): What a useful Google Ads audit report contains, which parts you can build yourself from Google's own reports, and how to judge a report someone hands you.
 - [How to Test Google Ads Conversion Tracking Yourself](https://marketingmedido.com/findings/google-ads-conversion-tracking-test/): A step-by-step way to test Google Ads conversion tracking with one real form submission, Tag Assistant and the status column, and what to do if it fails.
 - [Meta Pixel Not Working: Five Causes to Check](https://marketingmedido.com/findings/meta-pixel-not-working/): Five causes to check when your Meta Pixel seems silent: missing code, blockers, consent, a wrong ID and double counting, with a way to test each one.
+- [Double-Counted Visits: What 200 Websites Show](https://marketingmedido.com/findings/double-counted-visits/): I read 200 websites and confirmed four that counted one visit two or more times. What a double count does to your numbers and how to test your own site.
 <!-- learn:end -->
 
 ## Contact
